@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yummy</title>
+    <link rel="stylesheet" href="./bootstrap.css">
+    <link rel="stylesheet" href="./all.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <!-- side small bar -->
+  <div id="sideNavMain" class="d-flex flex-column bg-white vh-100 position-fixed top-0 left-0 shadow" style="width:80px;">
+    <div class="p-3 d-flex flex-column h-100 justify-content-between text-center">
+      <img src="./Img/logo.png" alt="logo" class="img-fluid mb-2" style="max-height:40px;">
+      <button id="menuBtn" class="btn btn-dark">☰</button>
+      <div class="mt-2">
+        <i class="fa-solid fa-globe"></i><br>
+        <i class="fa-solid fa-share"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- side expanded -->
+  <div id="sideNavLinks" class="d-flex flex-column bg-black text-white vh-100 position-fixed top-0 left-0 shadow">
+    <div class="p-4 d-flex flex-column justify-content-between h-100">
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2"><a href="#" class="nav-link">Search</a></li>
+        <li class="nav-item mb-2"><a href="#" class="nav-link">Categories</a></li>
+        <li class="nav-item mb-2"><a href="#" class="nav-link">Area</a></li>
+        <li class="nav-item mb-2"><a href="#" class="nav-link">Ingredients</a></li>
+        <li class="nav-item mb-2"><a href="#" class="nav-link contact-link">Contact Us</a></li>
+      </ul>
+
+      <div class="text-center mt-3 small">
+        <i class="fa-brands fa-facebook me-2"></i>
+        <i class="fa-brands fa-twitter me-2"></i>
+        <i class="fa-solid fa-globe"></i>
+        <div class="mt-2">Copyright © 2025</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- main content -->
+  <main class="container" style="padding-left:110px;">
+    <!-- default meals grid -->
+    <div id="mealsRow" class="row py-5 g-4"></div>
+
+    <!-- meal details (hidden until clicked) -->
+    <div id="mealDetails" class="py-5"></div>
+
+    <!-- search -->
+    <div id="searchSection" class="py-5">
+      <div class="row mb-4">
+        <div class="col-md-6"><input id="searchByName" class="form-control" placeholder="Search by meal name"></div>
+        <div class="col-md-6"><input id="searchByLetter" class="form-control" maxlength="1" placeholder="Search by first letter"></div>
+      </div>
+      <div id="searchResults" class="row g-4"></div>
+    </div>
+
+    <!-- categories -->
+    <div id="categoriesSection" class="py-5">
+      <div id="categoriesRow" class="row g-4"></div>
+    </div>
+
+    <!-- areas -->
+    <div id="areaSection" class="py-5">
+      <div id="areaRow" class="row g-4"></div>
+    </div>
+
+    <!-- ingredients -->
+    <section id="ingredientsSection" class="container py-5" >
+  <div class="row" id="ingredientsRow"></div>
+</section>
+
+    <!-- contact -->
+    <div id="contactUsSection" class="py-5 text-white d-flex align-items-center justify-content-center">
+      <div class="row g-4 w-100" style="max-width:920px;">
+        <div class="col-md-6">
+          <input id="userName" class="form-control" placeholder="Enter Your Name">
+          <div id="nameAlert" class="alert alert-danger p-2 mt-2 d-none">Invalid Name (min 3 letters).</div>
+        </div>
+        <div class="col-md-6">
+          <input id="userEmail" class="form-control" placeholder="Enter Your Email">
+          <div id="emailAlert" class="alert alert-danger p-2 mt-2 d-none">Invalid Email</div>
+        </div>
+        <div class="col-md-6">
+          <input id="userPhone" class="form-control" placeholder="Enter Your Phone">
+          <div id="phoneAlert" class="alert alert-danger p-2 mt-2 d-none">Invalid Phone</div>
+        </div>
+        <div class="col-md-6">
+          <input id="userAge" class="form-control" placeholder="Enter Your Age">
+          <div id="ageAlert" class="alert alert-danger p-2 mt-2 d-none">Invalid Age (must be 16+)</div>
+        </div>
+        <div class="col-md-6">
+          <input id="userPassword" type="password" class="form-control" placeholder="Enter Your Password">
+          <div id="passwordAlert" class="alert alert-danger p-2 mt-2 d-none">Pwd: min 8 chars, letters & numbers</div>
+        </div>
+        <div class="col-md-6">
+          <input id="userRePassword" type="password" class="form-control" placeholder="Re-enter Password">
+          <div id="repasswordAlert" class="alert alert-danger p-2 mt-2 d-none">Passwords do not match</div>
+        </div>
+        <div class="col-12 text-center">
+          <button id="submitBtn" class="btn btn-outline-danger px-4" disabled>Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./bootstrap.bundle.min.js"></script>
+    <script src="./all.js"></script>
+    <script src="./js/index.js"></script>
+</body>
+
+</html>

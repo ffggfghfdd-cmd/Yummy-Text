@@ -1,0 +1,104 @@
+body{
+    background-color: #000;
+}
+
+/* Hide all sections by default */
+#mealDetails,
+#searchSection,
+#categoriesSection,
+#areaSection,
+#ingredientsSection {
+    display: none ;
+}
+#contactUsSection{
+  display: none  ;
+}
+
+#mealsRow {
+    display: flex;
+}
+#sideNavLinks {
+  width: 250px;
+  height: 100vh;
+  background: #000;
+  color: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;         
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: 9999;
+}
+
+#sideNavMain{
+  z-index: 9999;
+  position: fixed;
+}
+
+#sideNavLinks.active {
+  transform: translateX(0);
+}
+
+#sideNavLinks ul li {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#sideNavLinks.active ul li:nth-child(1) { transition-delay: 0.1s; opacity:1; transform:translateX(0);}
+#sideNavLinks.active ul li:nth-child(2) { transition-delay: 0.2s; opacity:1; transform:translateX(0);}
+#sideNavLinks.active ul li:nth-child(3) { transition-delay: 0.3s; opacity:1; transform:translateX(0);}
+#sideNavLinks.active ul li:nth-child(4) { transition-delay: 0.4s; opacity:1; transform:translateX(0);}
+#sideNavLinks.active ul li:nth-child(5) { transition-delay: 0.5s; opacity:1; transform:translateX(0);}
+
+#sideNavMain.active {
+  transform: translateX(250px);
+}
+
+.meal {
+  position: relative;       
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.meal img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.5s ease; 
+}
+
+.meal-layer {
+  position: absolute;       
+  top: 100%;  
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: rgba(255,255,255,0.9); 
+  padding: 1rem;
+  box-sizing: border-box;
+  transition: top 0.4s ease, opacity 0.4s ease;
+  opacity: 0;
+}
+
+.meal-title {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #111;
+  line-height: 1.1;
+}
+
+.meal:hover .meal-layer {
+  top: 0;
+  opacity: 1;
+}
+
+.meal:hover img {
+  transform: scale(1.05);
+}
